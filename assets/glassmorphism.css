@@ -1,0 +1,216 @@
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap');
+
+:root {
+    /* Apple Light Glassmorphism Theme */
+    --bg-primary: #f2f2f7; 
+    --bg-card: rgba(255, 255, 255, 0.65);
+    --bg-card-hover: rgba(255, 255, 255, 0.85);
+    --accent: #007aff;
+    --text: #1d1d1f;
+    --text-dim: #86868b;
+    --border: rgba(255, 255, 255, 0.9);
+    --border-dark: rgba(0, 0, 0, 0.05);
+    --glow: 0 12px 40px rgba(0, 0, 0, 0.04);
+}
+
+body {
+    background-color: var(--bg-primary) !important;
+    background-image: 
+        radial-gradient(circle at 10% 20%, rgba(0, 122, 255, 0.15) 0%, transparent 40%),
+        radial-gradient(circle at 90% 80%, rgba(255, 45, 85, 0.12) 0%, transparent 40%),
+        radial-gradient(circle at 50% 50%, rgba(52, 199, 89, 0.1) 0%, transparent 40%),
+        radial-gradient(circle at 80% 20%, rgba(175, 82, 222, 0.12) 0%, transparent 40%);
+    background-attachment: fixed;
+    font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif !important;
+    color: var(--text) !important;
+    -webkit-font-smoothing: antialiased;
+    min-height: 100vh;
+}
+
+/* ── KPI Cards ── */
+.card-kpi {
+    background: var(--bg-card);
+    border: 1px solid var(--border);
+    border-radius: 28px;
+    padding: 24px;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    transition: all 0.4s cubic-bezier(0.16, 1, 0.3, 1);
+    box-shadow: var(--glow);
+    backdrop-filter: blur(40px);
+    -webkit-backdrop-filter: blur(40px);
+    position: relative;
+    overflow: hidden;
+}
+.card-kpi::before {
+    content: '';
+    position: absolute;
+    top: 0; left: 0; right: 0; bottom: 0;
+    border-radius: 28px;
+    box-shadow: inset 0 1px 1px rgba(255, 255, 255, 0.9);
+    pointer-events: none;
+}
+.card-kpi:hover {
+    transform: translateY(-5px) scale(1.02);
+    box-shadow: 0 20px 40px rgba(0, 0, 0, 0.08);
+    background: var(--bg-card-hover);
+}
+
+.kpi-icon-container {
+    width: 52px;
+    height: 52px;
+    border-radius: 16px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 1.8rem;
+    margin-bottom: 16px;
+    color: white;
+    box-shadow: 0 4px 12px rgba(0,0,0,0.1);
+}
+.icon-blue { background: linear-gradient(135deg, #5ac8fa, #007aff); }
+.icon-orange { background: linear-gradient(135deg, #ffcd00, #ff9500); }
+.icon-purple { background: linear-gradient(135deg, #e5aaff, #af52de); }
+.icon-teal { background: linear-gradient(135deg, #81f4d9, #34c759); }
+
+.card-kpi .kpi-value {
+    font-size: 2.6rem;
+    font-weight: 700;
+    color: var(--text);
+    margin: 0 0 4px;
+    letter-spacing: -1px;
+    line-height: 1.1;
+}
+.card-kpi .kpi-label {
+    font-size: 0.8rem;
+    color: var(--text-dim);
+    letter-spacing: 0.8px;
+    font-weight: 600;
+    text-transform: uppercase;
+}
+
+/* ── Chart Cards ── */
+.chart-card {
+    background: var(--bg-card);
+    border: 1px solid var(--border);
+    border-radius: 28px;
+    padding: 24px;
+    margin-bottom: 24px;
+    box-shadow: var(--glow);
+    transition: all 0.3s ease;
+    backdrop-filter: blur(40px);
+    -webkit-backdrop-filter: blur(40px);
+}
+.chart-card:hover {
+    box-shadow: 0 16px 40px rgba(0, 0, 0, 0.06);
+}
+.chart-title {
+    font-size: 1.1rem;
+    font-weight: 600;
+    color: var(--text);
+    letter-spacing: -0.3px;
+    margin-bottom: 16px;
+}
+
+/* ── Sidebar ── */
+.sidebar-panel {
+    background: var(--bg-card);
+    border: 1px solid var(--border);
+    border-radius: 28px;
+    padding: 32px 24px;
+    box-shadow: var(--glow);
+    backdrop-filter: blur(40px);
+    -webkit-backdrop-filter: blur(40px);
+}
+
+/* ── Insights ── */
+.insight-item {
+    padding: 12px 0;
+    font-size: 0.95rem;
+    line-height: 1.6;
+    border-bottom: 1px solid var(--border-dark);
+    color: var(--text);
+}
+.insight-item:last-child { border-bottom: none; }
+.insight-item p { margin: 0; }
+
+/* ── Tabs ── */
+.nav-tabs {
+    border-bottom: 1px solid var(--border-dark) !important;
+    gap: 8px;
+    padding: 4px;
+    background: rgba(255, 255, 255, 0.5);
+    border-radius: 16px;
+    display: inline-flex;
+    backdrop-filter: blur(20px);
+    -webkit-backdrop-filter: blur(20px);
+}
+.nav-tabs .nav-link {
+    color: var(--text-dim) !important;
+    border: none !important;
+    font-weight: 600;
+    font-size: 0.95rem;
+    padding: 8px 24px;
+    border-radius: 12px !important;
+    transition: all 0.3s;
+    letter-spacing: -0.2px;
+    background: transparent !important;
+}
+.nav-tabs .nav-link.active {
+    color: var(--text) !important;
+    background: #ffffff !important;
+    box-shadow: 0 2px 8px rgba(0,0,0,0.05);
+}
+.nav-tabs .nav-link:hover:not(.active) {
+    color: var(--text) !important;
+    background: rgba(255, 255, 255, 0.3) !important;
+}
+
+/* ── Dropdowns ── */
+.Select-control {
+    background-color: rgba(255, 255, 255, 0.8) !important;
+    border-color: var(--border-dark) !important;
+    border-radius: 12px !important;
+    box-shadow: 0 2px 8px rgba(0,0,0,0.02);
+}
+.Select-control:hover {
+    border-color: rgba(0,0,0,0.15) !important;
+}
+.VirtualizedSelectOption {
+    background-color: #fff !important;
+    color: var(--text) !important;
+}
+.Select-menu-outer {
+    border-radius: 12px !important;
+    overflow: hidden;
+    box-shadow: 0 8px 30px rgba(0,0,0,0.12) !important;
+    border: 1px solid var(--border-dark) !important;
+    margin-top: 4px;
+}
+
+/* ── Range Slider ── */
+.rc-slider-track { background-color: var(--accent) !important; }
+.rc-slider-handle { 
+    border-color: #fff !important; 
+    border-width: 2px !important; 
+    box-shadow: 0 2px 8px rgba(0,0,0,0.2) !important;
+    background-color: var(--accent) !important;
+    width: 18px !important;
+    height: 18px !important;
+    margin-top: -7px !important;
+}
+.rc-slider-rail { background-color: rgba(0,0,0,0.08) !important; }
+
+/* ── Responsive ── */
+@media (max-width: 992px) {
+    .dashboard-flex {
+        flex-direction: column !important;
+    }
+    .sidebar-panel {
+        position: static !important;
+        width: 100% !important;
+        margin-bottom: 24px;
+    }
+}
